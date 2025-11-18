@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <div class="h">
+        <embed src="https://c.tenor.com/kJ9HnvwoOQYAAAAC/plonga-plongo.gif" type="" class="foto" id="wiwok">
+        <audio id="suara" src="hidup-jokowi.mp3"></audio>
+        <audio id="suara2" src="wiwok-detok.mp3"></audio>
+        <div class="foto" id="hidupjokowi">CLICK ME</div>
+    </div>
+</body>
+
+</html>
+<style>
+    .h {
+        display: flex;
+        height: 100vh;
+        width: 100vw;
+        justify-content: center;
+        align-items: center;
+        gap: 50px;
+    }
+
+    .foto {
+        height: 50%;
+        width: 400px;
+    }
+
+    #hidupjokowi {
+        background-image: url("https://media.suara.com/pictures/970x544/2025/02/16/62431-prabowo-teriak-hidup-jokowi-saat-hut-ke-17-partai-gerindra.jpg");
+        background-position: center;
+        background-repeat: no-repeat;
+        background-size: cover;
+        cursor: pointer;
+        transition: background-image 0.5s ease-in-out;
+        color: azure;
+        text-align: center;
+        font-weight: 900;
+    }
+</style>
+<script>
+    const hidupjokowi = document.getElementById("hidupjokowi");
+    const wiwok = document.getElementById("wiwok");
+    const suara = document.getElementById("suara");
+    const suara2 = document.getElementById("suara2");
+    const gambarAwal = 'url("https://media.suara.com/pictures/970x544/2025/02/16/62431-prabowo-teriak-hidup-jokowi-saat-hut-ke-17-partai-gerindra.jpg")';
+    const gambarBaru = 'url("https://assets.pikiran-rakyat.com/crop/0x0:0x0/1200x675/photo/2025/02/15/1405299166.jpg")';
+
+
+    hidupjokowi.addEventListener("click", () => {
+        hidupjokowi.style.backgroundImage = gambarBaru;
+
+        suara.currentTime = 0; // mulai dari awal
+        suara.play();
+
+        // Setelah 5 detik, kembalikan gambar dan hentikan suara
+        setTimeout(() => {
+            hidupjokowi.style.backgroundImage = gambarAwal;
+            suara.pause();
+            suara.currentTime = 0; // reset ke awal
+        }, 5000);
+    });
+    wiwok.addEventListener("click", () => {
+        suara2.currentTime = 0; // mulai dari awal
+        suara2.play();
+
+        // Setelah 5 detik, kembalikan gambar dan hentikan suara2
+        setTimeout(() => {
+            suara2.pause();
+            suara2.currentTime = 0; // reset ke awal
+        }, 5000);
+    });
+</script>
